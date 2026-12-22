@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><title>3452 阶 Hadamard 矩阵问题</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#172d42;background:#edf1f3;font:10.8pt/1.68 "Microsoft YaHei",sans-serif}section{width:210mm;min-height:296mm;margin:12px auto;background:white;padding:16mm 20mm 19mm;position:relative;break-after:page}section:last-child{break-after:auto}header,footer{display:flex;justify-content:space-between;color:#126862;font-size:9pt;letter-spacing:1px;border-bottom:1px solid #bfd1d2;padding-bottom:7px}footer{position:absolute;bottom:11mm;left:20mm;right:20mm;border:0;border-top:1px solid #bfd1d2;padding-top:6px}h1{font-size:23pt;line-height:1.4;margin:22px 0 10px}h2{font-size:18pt;margin:19px 0 12px}h3{font-size:12pt;color:#126862;margin:15px 0 4px}p{margin:6px 0}aside{background:#edf6f5;padding:10px 15px;border-left:3px solid #11796f;margin:13px 0}table{width:100%;border-collapse:collapse;font-size:10pt;margin:12px 0}td,th{border-bottom:1px solid #c9d8df;text-align:right;padding:5px 8px}th{background:#eaf2f4}td:first-child,th:first-child{text-align:left}.eq{text-align:center;font:13pt/1.65 "Cambria Math","Microsoft YaHei";margin:10px 0}a{color:#126862}.note{font-size:9.5pt;color:#41596d}sup,sub{line-height:0}pre{font:9pt/1.55 Consolas;color:#254462;background:#f2f5f7;padding:10px}@media print{body{background:white}section{margin:0}*{print-color-adjust:exact}}
+body{color:#111;font-family:"Times New Roman",SimSun,serif;font-size:11.4pt;line-height:1.66}section{padding:19mm 22mm 18mm}h1,h2,h3{color:black;font-family:SimHei,"Microsoft YaHei"}h1{text-align:center;margin:36px 0 16px;font-size:23pt}h2{font-size:16pt}h3{font-size:12pt}p{text-align:justify;margin:8px 0}.note{color:#222;font-size:10pt}aside{border:0;padding:8px 12px;background:#f6f6f6}header{display:none}footer{justify-content:center;border:0;color:black;font-size:11pt}td,th{border:0;background:white;padding:4px}th{border-top:1.6px solid #222;border-bottom:1px solid #222}tr:last-child td{border-bottom:1.6px solid #222}table{font-size:10.5pt}a{color:#163f76}section:first-of-type .note{text-align:center}section:first-of-type h3:first-of-type{text-align:center}.matrix{margin:16px auto;width:55%;font:14pt "Cambria Math";border-left:2px solid;border-right:2px solid}.matrix td{text-align:center!important;border:0!important}.caption{font-size:10pt;text-align:center}.bar{background:#305574;height:10px;display:inline-block;vertical-align:middle}.eq{font-size:12.5pt}body{color:#21384a;font:10.8pt/1.68 "Microsoft YaHei",sans-serif}section{padding:14mm 20mm 18mm}header{display:flex;color:#006f68;font-size:9pt;border-color:#abc7cc}footer{justify-content:flex-end;color:#006f68;border-top:1px solid #cadade;padding:6px 0 0}h1,h2,h3{font-family:"Microsoft YaHei";color:#102c44;text-align:left}h1{margin:23px 0 8px;font-size:24pt}h2{font-size:16.5pt}h3{color:#006f68}section:first-of-type .note,section:first-of-type h3:first-of-type{text-align:left}aside{background:#edf6f4;border-left:3px solid #006f68}table:not(.matrix) th{color:white;background:#102c44;border:0}table:not(.matrix) td{border-bottom:1px solid #dbe4e8}.matrix{color:#006f68}.eq{color:#005c58}.bar{background:#00786e}.note{font:9pt/1.65 "Microsoft YaHei"}a{color:#006f68}</style>
+<section><header><span>人工智能与数学　 /　选题与研究范围</span><span>H3452</span></header>
+
+<h1>3452 阶 Hadamard 矩阵问题</h1>
+<p class=note>人工智能与数学课程论文　　2026 年 12 月</p>
+<h3>摘要</h3>
+<p>四条长度为 863 的符号序列若在所有非零位移上周期自相关之和为零，就能通过 Goethals–Seidel（GS）阵列构造 3452 阶 Hadamard 矩阵。我们研究一个具体方案：保留一条修改 Legendre 序列，其余三条分别把同一基准中的 4、5、28 个负号改成正号。翻转位置允许重合。</p>
+<p>从 728 次局部搜索中保存的候选出发，我们把问题转化为翻转点集内部的距离计数问题。二次特征矩阵给出距离计数平方和的必要下界 7146。Pollard 定理排除最大距离重数不超过 18 的情况。其余情形归约为最多九个非剩余区间的覆盖问题，用两套程序完成有限排除。</p>
+<aside><b>主要结论</b>　在上述单向翻转限制下，四条序列不能周期互补。该结论仍允许其他序列具有相同的行和，也未解决 3452 阶 Hadamard 矩阵的一般存在性问题。</aside>
+<p><b>关键词</b>　Hadamard 矩阵　周期自相关　Legendre 序列　计算机辅助证明</p><h3>1　问题的由来</h3>
+<p>Hadamard 矩阵是满足 HHᵀ=nI 的 n 阶 ±1 矩阵。Egan 等人在 2026 年 12 月 13 日修订的综述中，把 3452=4×863 列为当时最小的未知候选阶数 [1]。本文采用循环块 GS 构造 [2]，把大矩阵的正交性检验降为序列的整数运算。</p>
+<p>记 C<sub>X</sub>(t)=Σ<sub>i</sub> X(i)X(i+t)，下标在模 863 下计算。令 C 为四条序列的自相关之和。对全部位移求和可得行和平方和必须为 3452。取绝对值后按非降序枚举，得到 42 组正奇数解，其中六组含 1。本文选择总翻转代价最低的一组。</p>
+<div class=eq>1² + 9² + 11² + 57² = 3452</div>
+<footer>01　/　08</footer></section><section><header><span>人工智能与数学　 /　研究方法与智能体</span><span>H3452</span></header><h2>1.1　四条序列如何给出一个矩阵</h2>
+<p>令 A、B、C、D 暂指四个循环矩阵，首行分别为四条长度 863 的符号序列。每一行由上一行循环右移一位得到。用 R 表示反序置换矩阵。文献 [2] 给出的标准 GS 阵列为</p>
+<table class=matrix><tr><td>A</td><td>BR</td><td>CR</td><td>DR</td></tr><tr><td>−BR</td><td>A</td><td>−DᵀR</td><td>CᵀR</td></tr><tr><td>−CR</td><td>DᵀR</td><td>A</td><td>−BᵀR</td></tr><tr><td>−DR</td><td>−CᵀR</td><td>BᵀR</td><td>A</td></tr></table>
+<p>循环矩阵及其转置彼此交换，并满足 RXR=Xᵀ。将阵列乘以自身转置，第一块行与第二块行的乘积为 −ABR+BAR−CD+DC=0。其余非对角块也两两相消。四个对角块都等于 AAᵀ+BBᵀ+CCᵀ+DDᵀ，其首行恰为自相关总和。符号序列在零位移上的贡献恒为 3452，因此只需检验其余位移。</p>
+<h2>1.2　智能体配置与检验规则</h2>
+<p>在 Moonshine 中建立 H3452 项目，接入 DeepSeek。专用技能记录符号约定、行和条件和证据要求。启动器按次限制为最多 20 轮模型交互和 20 轮工具调用。一次研究结束后保存脚本与项目记忆，下一次会话先读取已有结论及失败路线。记录仅用于提出待检验假设。</p>
+<p>对构造性主张，验证程序从翻转位置重建四行，检查长度、元素与行和，再独立复算全部 862 个非零位移。对排除性主张，则必须说明覆盖范围和剪枝条件。仅凭某次搜索停滞无法排除任何行和。</p>
+<h3>纠错实例</h3>
+<p>早期脚本漏用 R 和部分转置，导致下列四条长度为 3 的序列被误判为反例。</p>
+<div class=eq>(1,1,1)，(1,1,−1)，(1,1,−1)，(1,−1,1)</div>
+<p>其自相关总和为 (12,0,0)。恢复标准公式后，12 阶矩阵满足正交条件。进一步枚举全部 4096 组有序四序列，其中满足互补条件的 1728 组全部通过标准阵列检验。由此撤回对一般 GS 序列额外施加偏斜条件的做法。</p><footer>02　/　08</footer></section><section><header><span>人工智能与数学　 /　数值实验</span><span>H3452</span></header>
+
+<h2>2　从局部搜索到结构问题</h2>
+<p>令 χ 是模 863 的二次特征，χ(0)=0。定义 L=χ+δ₀，其中 δ₀ 在 0 处为 1、其余为 0。L 的行和为 1。将非剩余集合 N 中的一个负号翻为正号，行和增加 2。记 1<sub>X</sub> 为集合 X 的示性函数。研究的四条序列为</p>
+<div class=eq>L，　L + 2·1<sub>A</sub>，　L + 2·1<sub>B</sub>，　L + 2·1<sub>F</sub>。</div>
+<p>集合 A、B、F 都包含于 N。固定大小后，以保持大小的交换最小化 E=Σ<sub>t=1</sub><sup>431</sup>C(t)²。自相关关于位移对称，故 E=0 等价于非零位移全部互补。</p>
+<h3>2.1　六组初始条件的比较</h3>
+<p>每组使用相同的 100 个种子，每个种子执行 180 步。每 30 步中有 26 步从 1000 个候选交换中选出最优者，其余 4 步各作一次随机扰动。以早期单交换结果 60672 为参照，末列统计严格优于该值的次数。</p>
+<table><tr><th>行和</th><th>翻转数</th><th>最低 E</th><th>中位 E</th><th>E &lt; 60672</th></tr>
+<tr><td>1, 9, 11, 57</td><td>37</td><td>55008</td><td>59936</td><td>53</td></tr>
+<tr><td>1, 3, 29, 51</td><td>40</td><td>56576</td><td>64032</td><td>10</td></tr>
+<tr><td>1, 11, 27, 51</td><td>43</td><td>62240</td><td>69008</td><td>0</td></tr>
+<tr><td>1, 9, 39, 43</td><td>44</td><td>61120</td><td>71136</td><td>0</td></tr>
+<tr><td>1, 15, 25, 51</td><td>44</td><td>64160</td><td>71456</td><td>0</td></tr>
+<tr><td>1, 29, 33, 39</td><td>49</td><td>69376</td><td>78944</td><td>0</td></tr></table>
+<h3>2.2　为何改用距离计数</h3>
+<p>第一组追加 80 次扩大预算的搜索，最低 E 降到 53024。从三个保存状态启动 48 次禁忌搜索，最低 E 降到 52576，仍有 750 个非零位移不满足互补条件。各阶段起点和预算不同，不能据此比较算法的一般优劣。</p>
+<p>对这组参数的 228 份记录，后文定义的距离平方和 H 最大仅为 3998。这个观测提示我们检查互补性对距离分布的要求。以下证明覆盖全部指定大小的翻转集合，不依赖随机搜索是否充分。</p>
+<footer>03　/　08</footer></section><section><header><span>人工智能与数学　 /　实验比较</span><span>H3452</span></header><h2>2.3　搜索结果与结构假设</h2>
+<p>为了区分少数偶然的低值和一组参数的整体表现，图 1 比较各组 100 次搜索的中位数。第一组和第二组的最低值相差 1568，但中位数相差 4096。后续计算集中于第一组。</p>
+<table><tr><th>行和</th><th style="width:62%;text-align:left">最低误差的中位数（从零起）</th><th>数值</th></tr><tr><td>1, 9, 11, 57</td><td style="text-align:left"><span class=bar style="width:70.51%"></span></td><td>59,936</td></tr><tr><td>1, 3, 29, 51</td><td style="text-align:left"><span class=bar style="width:75.33%"></span></td><td>64,032</td></tr><tr><td>1, 11, 27, 51</td><td style="text-align:left"><span class=bar style="width:81.19%"></span></td><td>69,008</td></tr><tr><td>1, 9, 39, 43</td><td style="text-align:left"><span class=bar style="width:83.69%"></span></td><td>71,136</td></tr><tr><td>1, 15, 25, 51</td><td style="text-align:left"><span class=bar style="width:84.07%"></span></td><td>71,456</td></tr><tr><td>1, 29, 33, 39</td><td style="text-align:left"><span class=bar style="width:92.88%"></span></td><td>78,944</td></tr></table>
+<p class=caption>图 1　同一搜索预算下，各组保存结果的中位数。数值越小越接近互补。</p>
+<h3>选择不同指标会改变最优候选</h3>
+<p>扩大预算后，每次执行 600 步，每 40 步尝试回到历史最优点并扰动。禁忌搜索每次执行 1800 步，短期禁止重新加入刚移出的坐标。48 次中有 29 次降低了起点误差。三个起点均取自上一阶段，故这 48 次不能解释为独立随机初态的成功率。</p>
+<table><tr><th>种子</th><th>误差 E</th><th>非零残差数</th><th>绝对峰值</th></tr><tr><td>23036</td><td>53024</td><td>754</td><td>52</td></tr><tr><td>54006</td><td>52576</td><td>750</td><td>52</td></tr><tr><td>54032</td><td>53376</td><td>710</td><td>32</td></tr></table>
+<p>种子 54006 的总平方误差更小，54032 则有更少的非零残差和更小的峰值。任何一个指标都不能代替逐位移验算。</p>
+<h3>从误差转向翻转位置</h3>
+<p>以点集 {0,1,3,4} 为例，六个点对的短距离分别为 1、3、4、2、3、1。它们的计数平方和为 2²+1²+2²+1²=10。若六个距离全不同，平方和仅为 6。这个差别让我们能量化点对在少数距离上的集中程度。</p><footer>04　/　08</footer></section><section><header><span>人工智能与数学　 /　距离平方和下界</span><span>H3452</span></header>
+
+<h2>3　互补性迫使距离计数集中</h2>
+<aside><b>命题</b>　若 A、B、F⊆N 的大小依次为 4、5、28，则第 2 节的四条序列不可能周期互补。下面反设互补成立。</aside>
+<p>在 t=1,…,431 上定义 d<sub>X</sub>(t) 为 X 中循环短距离为 t 的无序点对数。记 D=d<sub>A</sub>+d<sub>B</sub>+d<sub>F</sub>，H=ΣD²。共有 6+10+378=394 个点对，故 H 为偶数。令 w=1<sub>A</sub>+1<sub>B</sub>+1<sub>F</sub>，r=Σw²≥Σw=37。</p>
+<h3>3.1　二次特征给出的下界</h3>
+<p>设 U<sub>f</sub>(t)=[L(f+t)+L(f−t)]/2，U=Σ<sub>f</sub>w(f)U<sub>f</sub>。逐项展开自相关，基准项为 −4，翻转线性项为 4U，内部点对项为 4D。因此 C/4=−1+U+D。由互补性，U=1−D，故 H=357+‖U‖²。</p>
+<p>记 R(h)=Σ L(x)L(x+h)，K(s)=Σ L(x)L(s−x)。当 h≠0 时，对 x≠0 作代换 x↦1+h/x，得到 Σχ(x)χ(x+h)=−1。因 χ(−1)=−1，故 R(h)=−1、R(0)=863，且 s≠0 时 K(s)=1+2χ(s)。非剩余 f,g 不互为相反数。将内积扩展至全部位移，扣掉零位移再除以二，有</p>
+<div class=eq>⟨U<sub>f</sub>,U<sub>g</sub>⟩ = [R(g−f)+K(f+g)]/4 − 1/2<br>= 216·1<sub>f=g</sub> + [χ(f+g)−1]/2。</div>
+<p>在全群上令 M(x,y)=χ(x+y)，J 为全 1 矩阵。上述相关恒等式给出 M1=0 和 MᵀM=863I−J。令 v=w−(37/863)1。由柯西不等式，wᵀMw=vᵀMv≥−√863‖v‖²，故</p>
+<div class=eq>H ≥ 357 + 216r − 37²/2 − (√863/2)(r−37²/863)。</div>
+<p>右端随 r 递增。取 r=37 并把根号放宽到 29.38，仍得 H&gt;7144。利用偶性得到 <b>H≥7146</b>。</p>
+<footer>05　/　08</footer></section><section><header><span>人工智能与数学　 /　解析排除与区间覆盖</span><span>H3452</span></header>
+
+<h2>3.2　小重数的解析排除</h2>
+<p>对 |X|=k，Pollard 定理 [3] 用于 X 与 −X 给出 h+2Σmin(h,d<sub>X</sub>)≥h(2k−h)，其中 1≤h≤k。扣除截断和并令 h=k−j，可得最大的 j 个 d<sub>X</sub> 之和不超过 P<sub>k</sub>(j)=jk−j(j+1)/2（j&lt;k），其后取 k(k−1)/2。</p>
+<p>令 c=max d<sub>F</sub>，S=Σd<sub>F</sub>²，b=d<sub>A</sub>+d<sub>B</sub>。若 c≤18，D 的降序前缀和至多为 P₄(j)+P₅(j)+min(18j,P₂₈(j))。此界的增量非增，总和相同，其平方和为 7020。由主序不等式 H≤7020，矛盾。同理 b 被 (7,5,3,1,0,…) 主序，故 Σb²≤84。因 Σb=16，有</p>
+<div class=eq>7146 ≤ H ≤ S + 32c + 84，　S ≥ 7062 − 32c。</div>
+<h2>4　大重数的区间覆盖</h2>
+<p>取达到 c 的距离 t。因 t 和 −t 中恰有一个是非零平方剩余，乘该剩余的逆元保持 N 并置换距离标签。归一化后 d<sub>F</sub>(1)=c。由于 0∉F，沿 1 到 862 的顺序，F 有 q=28−c 个连续段。N 有 216 个极大连续区间，最长为 8，故 4≤q≤9。任何 F 均可用 q 个极大区间覆盖。若多段位于同一区间，可补选其他区间。</p>
+<p>设已选区间之并为 V，还须选 ℓ 个，余下最长为 a。令 s=min(28,ℓa)。若 |V|+s&lt;28 则剪枝。至多 s 个 F 中的点在 V 外，至多涉及 J(s)=s(55−s)/2 个点对；固定距离时每个新增点至多有两个邻居。令 x 是 min(c,d<sub>V</sub>) 的降序向量。于是 d<sub>F</sub> 最大 j 项之和至多为</p>
+<div class=eq>B(j) = min{378, jc, P₂₈(j), Σ<sub>i≤j</sub> x<sub>i</sub> + min(2sj,J(s))}。</div>
+<p>该凹界的增量非增。可行时总和为 378，由主序，S 至多为增量平方和。程序按区间长度非增递归。若上界低于 7062−32c，就排除整支；长度更短的后续选择也受同一界控制。覆盖全集可能含有多余点，只把其点对数用作上界。</p>
+<footer>06　/　08</footer></section><section><header><span>人工智能与数学　 /　有限计算的验证</span><span>H3452</span></header><h2>4.1　为什么剪枝不会漏掉精确解</h2>
+<p>对任意 j 个距离，V 内部点对数在各坐标上受截断向量 x 控制。引入至多 s 个新点后，这 j 个距离的贡献增量既不超过 2sj，也不超过 J(s)。即使 V 内有将来不会被选用的点，多算也只会放宽上界。取所有 j 元距离子集的最大值，便得到上一页的 B(j)。</p>
+<p>每个上界项都是离散凹函数。取分段线性延拓，再取逐点最小值，仍为凹函数。若存在合法补全，则 B(0)=0、B(431)=378。令 uⱼ=B(j)−B(j−1)，y 为 d<sub>F</sub> 降序向量，Tⱼ=Σᵢ≤ⱼ(uᵢ−yᵢ)。有 Tⱼ≥0，T₄₃₁=0。对平方差分部求和可得</p>
+<div class=eq>Σ(uⱼ²−yⱼ²) = Σ<sub>j=1</sub><sup>430</sup> Tⱼ [(uⱼ+yⱼ)−(uⱼ₊₁+yⱼ₊₁)] ≥ 0。</div>
+<p>所以 Σuⱼ² 是 S 的安全上界。若按前缀计算到第 j 项，后续增量都不超过 uⱼ，未算部分的平方和至多为 uⱼ(378−B(j))。即使加上这部分也无法达到门槛时，可以提前停止。</p>
+<h3>覆盖计数</h3>
+<p>程序从尚余的区间中按索引递增取 ℓ 个区间。若在索引 i 处整体剪枝，就把从 i 开始的所有组合一次性计入覆盖数。索引从 0 起，因此这一项为 C(216−i,ℓ)。例如 q=9 时共覆盖 2,382,153,741,979,440 种区间组合。一个点集可能属于多个覆盖，不能把组合数当成不同点集数。</p>
+<h3>两种实现怎样互相检查</h3>
+<p>主程序按欧拉判别法生成非剩余位置。另一版先列出全部平方剩余，再取补集。它按距离计数维护直方图，给较大坐标优先分配新增点对预算。对仍有希望的覆盖，枚举要删除的多余点。两个版本的共同风险来自数学归约，因此组合数核对无法代替对界本身的审查。</p>
+<p>压力测试把 Σb² 的上界从 84 放宽为 7×16=112，每个分支的门槛降低 28。区间长度相同时还改用不同次序，最大分支访问 81,320,611 个节点，仍未发现未决分支。</p><footer>07　/　08</footer></section><section><header><span>人工智能与数学　 /　结论与参考文献</span><span>H3452</span></header>
+
+<h2>5　全部剩余分支的核验</h2>
+<p>下表以 Recheck.cs 为主程序。访问节点数是递归调用数。覆盖组合数包括被整批排除的组合，不等于逐个检查的集合数。每个 q 的覆盖计数与组合数 C(216,q) 一致。</p>
+<table><tr><th>c</th><th>q</th><th>S 必须至少</th><th>访问节点</th><th>未决分支</th></tr>
+<tr><td>24</td><td>4</td><td>6294</td><td>238</td><td>0</td></tr>
+<tr><td>23</td><td>5</td><td>6326</td><td>1,772</td><td>0</td></tr>
+<tr><td>22</td><td>6</td><td>6358</td><td>55,101</td><td>0</td></tr>
+<tr><td>21</td><td>7</td><td>6390</td><td>867,078</td><td>0</td></tr>
+<tr><td>20</td><td>8</td><td>6422</td><td>9,523,333</td><td>0</td></tr>
+<tr><td>19</td><td>9</td><td>6454</td><td>73,998,238</td><td>0</td></tr></table>
+<p>Cover.cs 采用另一套直方图实现，并对仍未排除的覆盖尝试删除多余点，得到一致结果。将 Σb² 上界放宽到 112 并改变等长区间次序，压力测试仍全部通过。由此结合第 3 节得到命题。程序依赖共同的数学归约，尚未经独立同行评审或形式化验证。</p>
+<h3>6　研究分工与适用范围</h3>
+<p>本项目在本地部署 Moonshine [4]。Moonshine 接入 DeepSeek 后开展参数复算、受限构造探索与交换搜索。其早期脚本漏用了反序矩阵，曾错误要求额外的偏斜条件。Codex 对照标准 GS 阵列 [2] 纠正该问题，另行组织 728 次搜索，推导距离界，编写有限排除程序并整理本稿。核心证明由 Codex 辅助完成，未由 Moonshine 独立产出。</p>
+<p>已有文献使用固定 Paley 差集配合其余三个块 [2]。本稿的限制还要求其余三块由同一序列单向翻转得到。现有检索未确认这一特定排除结果的优先权。</p>
+<h3>参考文献</h3>
+<p class=note>[1] Egan 等，<a href="https://arxiv.org/abs/2610.27175v3">Recent progress in the construction of Hadamard matrices</a>，v3，2026，页 2、10。<br>[2] Đoković，<a href="https://arxiv.org/pdf/0903.5053">Supplementary difference sets with symmetry for Hadamard matrices</a>，页 1–2、14。<br>[3] Hamidoune 与 Serra，<a href="https://arxiv.org/pdf/0804.2593">A note on Pollard’s Theorem</a>，定理 A，页 1–2。<br>[4] DeepMathLLM，<a href="https://github.com/DeepMathLLM/Moonshine">Moonshine 项目源码与文档</a>，研究模式、技能与项目记忆。</p>
+<footer>08　/　08</footer></section></html>

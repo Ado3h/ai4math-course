@@ -1,0 +1,21 @@
+Cover.cs
+checks 0 depth 0
+r=4 total=5 open=0 high=3304
+checks 0 depth 0
+r=5 total=21 open=0 high=4362
+checks 0 depth 0
+r=6 total=272 open=0 high=4982
+checks 0 depth 0
+r=7 total=4921 open=0 high=5774
+checks 0 depth 0
+r=8 total=59775 open=0 high=6408
+checks 5492 depth 4
+r=9 total=694966 open=0 high=6792
+
+Recheck.cs
+r 4 covers 88201170 nodes 238 refinement 0 passed
+r 5 covers 3739729608 nodes 1772 refinement 0 passed
+r 6 covers 131513824548 nodes 55101 refinement 0 passed
+r 7 covers 3945414736440 nodes 867078 refinement 0 passed
+r 8 covers 103073959989495 nodes 9523333 refinement 0 passed
+r 9 covers 2382153741979440 nodes 73998238 refinement 0 passed

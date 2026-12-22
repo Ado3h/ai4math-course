@@ -1,0 +1,130 @@
+{
+  "n": 863,
+  "target_row_sums": [
+    1,
+    9,
+    11,
+    57
+  ],
+  "flip_counts": [
+    4,
+    5,
+    28
+  ],
+  "seed": 3452,
+  "budget": 500000,
+  "stall_limit": 5000,
+  "kick_count_on_reset": 2,
+  "initial_flip_indices": [
+    [
+      5,
+      7,
+      10,
+      11
+    ],
+    [
+      5,
+      7,
+      10,
+      11,
+      13
+    ],
+    [
+      5,
+      7,
+      10,
+      11,
+      13,
+      14,
+      15,
+      20,
+      21,
+      22,
+      23,
+      26,
+      28,
+      30,
+      33,
+      39,
+      40,
+      42,
+      44,
+      45,
+      46,
+      47,
+      52,
+      56,
+      60,
+      63,
+      66,
+      67
+    ]
+  ],
+  "initial_score_1_431": 304224,
+  "best_score_1_431": 60800,
+  "best_flip_indices": [
+    [
+      28,
+      60,
+      349,
+      861
+    ],
+    [
+      189,
+      510,
+      793,
+      799,
+      829
+    ],
+    [
+      67,
+      84,
+      90,
+      97,
+      215,
+      221,
+      251,
+      343,
+      352,
+      356,
+      388,
+      405,
+      418,
+      474,
+      504,
+      536,
+      540,
+      602,
+      632,
+      641,
+      664,
+      671,
+      677,
+      694,
+      763,
+      795,
+      825,
+      831
+    ]
+  ],
+  "accepted_moves": 1137,
+  "best_improvements": 161,
+  "forced_kicks": 170,
+  "elapsed_seconds": 25.13638549999996,
+  "row_sums_at_best": [
+    1,
+    9,
+    11,
+    57
+  ],
+  "verification_all_862": {
+    "t0_equals_3452": true,
+    "symmetry_C(t)=C(863-t)": true,
+    "direct_score_1_431": 60800,
+    "matches_incremental_best_score": true,
+    "nonzero_shift_count_of_862": 742,
+    "max_abs_total_autocorrelation": 44,
+    "sum_squares_over_862_shifts": 121600,
+    "all_862_zero": false
+  }
+}
